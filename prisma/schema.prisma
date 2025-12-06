@@ -1,0 +1,558 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+// ---------- Enums ----------
+
+enum DareStatus {
+  unverified
+  censored
+  open
+  accepted
+  completed
+  failed
+  withdrawn
+}
+
+enum DareTradeStatus {
+  closed
+  open
+  migrationRequired
+  migrated
+  banned
+  withdrawn
+}
+
+enum TradeSide {
+  buy
+  sell
+}
+
+enum EventType {
+  created
+  accepted
+  trade
+  completed
+  failed
+  withdrawn
+  banned
+  unbanned
+  migrated
+}
+
+enum DonationStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WINNER
+}
+
+// ---------- Models ----------
+
+model Dare {
+  mint               String           @id @db.VarChar(44) // token mint address
+  creator            String           @db.VarChar(44)
+  payoutLamports     BigInt           @db.BigInt
+  status             DareStatus
+  tradeStatus        DareTradeStatus
+  tokenProgram       String           @db.VarChar(44)
+  createdAt          DateTime         @default(now())
+  isBlocked          Boolean
+  cid                String           @db.VarChar(65)
+  v0                 BigInt           @db.BigInt
+  v1                 BigInt           @db.BigInt
+  reserve0           BigInt           @db.BigInt
+  reserve1           BigInt           @db.BigInt
+  submitter0         String?          @db.VarChar(44)
+  submitter1         String?          @db.VarChar(44)
+  submitter2         String?          @db.VarChar(44)
+  playerPayout       BigInt           @db.BigInt
+  creatorPayout      BigInt           @db.BigInt
+  migrationThreshold BigInt           @db.BigInt
+  migrationFee       BigInt           @db.BigInt
+  openTimestamp      DateTime
+  successTime        DateTime?
+  failTs             DateTime?
+  oldTradeStatus     DareTradeStatus?
+  openDuration       BigInt           @db.BigInt
+  isStreamOnly       Boolean          @default(false)
+  isTokenless        Boolean          @default(false)
+  attemptability     String?          @db.VarChar(20) // 'public' or 'private'
+  authorizedAttempters Json?          // Array of authorized user usernames/wallets for private dares
+  isFeatured         Boolean          @default(false)
+  isDisabled         Boolean          @default(false)
+  isAiRejected       Boolean          @default(false)
+
+  trades         Trade[]
+  events         DareEvent[]
+  donkeySnapshot DonkeySnapshot?
+  votingSession  VotingSession?
+  submissions    DareSubmission[]
+}
+
+model Trade {
+  id          BigInt    @id @default(autoincrement())
+  dareMint    String    @db.VarChar(44)
+  txSig       String
+  user        String    @db.VarChar(44)
+  solAmount   BigInt    @db.BigInt
+  tokenAmount BigInt    @db.BigInt
+  feeLamports BigInt    @db.BigInt
+  side        TradeSide
+  slot        BigInt
+  blockTime   DateTime
+
+  Dare Dare @relation(fields: [dareMint], references: [mint], onDelete: Cascade)
+
+  @@index([dareMint])
+}
+
+model DareEvent {
+  id        BigInt    @id @default(autoincrement())
+  dareMint  String?   @db.VarChar(44)
+  type      EventType
+  payload   Json
+  slot      BigInt
+  blockTime DateTime
+
+  Dare Dare? @relation(fields: [dareMint], references: [mint], onDelete: SetNull)
+
+  @@index([dareMint])
+}
+
+model Config {
+  id           Int     @id @default(1)
+  isEnabled    Boolean
+  payoutMin    BigInt  @db.BigInt
+  payoutMax    BigInt  @db.BigInt
+  creationFee  BigInt  @db.BigInt
+  feeRecipient String  @db.VarChar(44)
+  tokenProgram String  @db.VarChar(44)
+  tradeFeeBps  Int
+  updatedSlot  BigInt
+}
+
+model Moderator {
+  pubkey      String  @id @db.VarChar(44)
+  isEnabled   Boolean
+  updatedSlot BigInt
+}
+
+model FireblocksVault {
+  tokenMint   String   @id @db.VarChar(44)
+  vaultId     String
+  depositAddr String
+  memo        String?
+  createdAt   DateTime @default(now())
+}
+
+model LiveStream {
+  id           BigInt   @id @default(autoincrement())
+  muxId        String   @unique
+  dareMint     String?  @db.VarChar(44)
+  playerWallet String?  @db.VarChar(44)
+  playbackId   String
+  streamKey    String
+  wsUrl        String
+  hlsUrl       String
+  createdAt    DateTime @default(now())
+
+  // Active flag: Only ONE stream per (dareMint, playerWallet) can be active=true at a time
+  // When admin rejects, we set active=false. When user re-attempts, we create new stream with active=true
+  active       Boolean // Whether this is the current active stream for this wallet+dare combination
+
+  // Status field: Real-time connection status for live streams
+  // Values: "idle", "live", "connected", "disconnected", "recording", "pending"
+  status       String   @default("idle") @db.VarChar(20)
+
+  streamType   String   @default("internal") @db.VarChar(20) // Stream source: "internal" (browser camera) or "external" (OBS/external tools) or "upload"
+
+  // Rejection tracking
+  isRejected   Boolean   @default(false) // Whether this attempt was rejected by admin
+  rejectedAt   DateTime? // When this stream was rejected by admin
+  rejectedBy   String?   @db.VarChar(44) // Admin who rejected it
+
+  lastKeyRotated DateTime?
+
+  // Asset fields for recorded stream playback (only set when recording is ready)
+  assetId         String? // Mux Asset ID when recording is ready
+  assetPlaybackId String? // Playback ID for the recorded asset
+  assetDuration   Float? // Duration in seconds (for single asset) or total duration of all VODs (when stream is disabled)
+  assetCreatedAt  DateTime? // When the asset was created
+
+  // Upload fields for video uploads (pre-recorded videos)
+  uploadId String? @unique // Mux Upload ID for tracking video uploads
+
+  // Relations
+  streamRecordings StreamRecording[] // Recordings associated with this stream
+
+  // No unique constraint on (dareMint, playerWallet) because a user can have multiple attempts
+  // Query for active=true AND isRejected=false to get the current valid attempt
+  @@index([dareMint])
+  @@index([playerWallet])
+  @@index([muxId])
+  @@index([dareMint, playerWallet, active]) // Composite index for efficient active stream lookup
+  @@index([isRejected]) // Index for filtering rejected streams
+}
+
+model StreamRecording {
+  id                String   @id @default(uuid())
+  muxLiveStreamId    String   @db.VarChar(100) // Mux live stream ID
+  muxAssetId         String   @unique @db.VarChar(100) // Mux asset ID (globally unique)
+  playbackId         String?  @db.VarChar(100) // Playback ID for the asset
+  status             String?  @db.VarChar(50) // Asset status (e.g., "ready", "preparing", "errored")
+  duration           Float?   // Duration in seconds
+  maxStoredFrameRate Float?  // Maximum stored frame rate
+  maxStoredResolution String? @db.VarChar(50) // Maximum stored resolution (e.g., "1920x1080")
+  aspectRatio        String?  @db.VarChar(20) // Aspect ratio (e.g., "16:9")
+  createdAt          DateTime @default(now()) // When this record was created in our DB
+  muxCreatedAt       DateTime? // When the asset was created in Mux (from Mux API)
+  muxUpdatedAt       DateTime? // When the asset was last updated in Mux
+  assetData          Json?    // Full asset data from Mux API (for future reference)
+  
+  // Static rendition fields
+  staticRenditionStatus String? @db.VarChar(50) // Static rendition status: 'ready', 'preparing', 'not_configured', 'errored', 'unknown'
+  staticRenditionUrl    String? @db.Text // URL for the highest quality static rendition MP4 file
+  staticRenditionFiles  Json?   // Array of static rendition files with their details
+  
+  // Relations
+  liveStream         LiveStream? @relation(fields: [muxLiveStreamId], references: [muxId], onDelete: SetNull)
+  
+  @@index([muxLiveStreamId])
+  @@index([muxAssetId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([staticRenditionStatus])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  dareMint  String?  @db.VarChar(44)
+  sender    String   @db.VarChar(44)
+  message   String
+  createdAt DateTime @default(now())
+
+  profile   Profile? @relation(fields: [sender], references: [wallet])
+
+
+  @@index([dareMint])
+}
+
+model Profile {
+  wallet            String   @id @db.VarChar(44)
+
+  username          String?  @unique                     // "@daremaster"
+  displayName       String?                              // “DARE MASTER”
+  shortBio          String?  @db.VarChar(160)            // 160-char “bio” line
+  profileBio        String?  @db.Text                    // longer “Profile Bio”
+  followers         Int      @default(0)
+
+  avatarCid         String?  @db.Char(59)                // 46–59 chars typical
+  bannerCid         String?  @db.Char(59)                // profile header
+  offlineBannerCid  String?  @db.Char(59)                // OFFLINE screen
+
+  email             String?  @unique
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  authMode          AuthMode?
+  authIdentifier    String?
+  disclaimerStatus  DisclaimerStatus @default(pending)
+
+  instagram         String?  @db.VarChar(64)
+  twitter           String?  @db.VarChar(64)
+  facebook          String?  @db.VarChar(64)
+  youtube           String?  @db.VarChar(64)
+  discord           String?  @db.VarChar(64)
+  tiktok            String?  @db.VarChar(64)
+
+  chatMessages      ChatMessage[]
+
+}
+
+model Donation {
+  id          String         @id @default(uuid())
+  dareMint    String?        @db.VarChar(44)
+  donor       String         @db.VarChar(44)
+  recipient   String         @db.VarChar(44)
+  lamports    BigInt         @db.BigInt
+  txSignature String?        @db.VarChar(88)
+  status      DonationStatus @default(PENDING)
+  createdAt   DateTime       @default(now())
+  confirmedAt DateTime?
+
+  @@index([dareMint])
+}
+
+model Candle {
+  mint     String @db.VarChar(44)
+  bucketTs BigInt // unix ts (seconds) of bucket start (always divisible by 60)
+  o        BigInt @db.BigInt
+  h        BigInt @db.BigInt
+  l        BigInt @db.BigInt
+  c        BigInt @db.BigInt
+  v        BigInt @db.BigInt
+
+  @@id([mint, bucketTs])
+  @@index([mint])
+}
+
+model DonkeySnapshot {
+  mint      String   @id @db.VarChar(44)
+  pct       Int
+  firstSeen DateTime
+  updatedAt DateTime @updatedAt
+
+  Dare Dare @relation(fields: [mint], references: [mint], onDelete: Cascade)
+}
+
+model DonkeyEvent {
+  id        BigInt   @id @default(autoincrement())
+  mint      String   @db.VarChar(44)
+  pct       Int
+  blockTime DateTime
+  txSig     String?
+  createdAt DateTime @default(now())
+
+  @@index([mint])
+  @@index([pct])
+}
+
+// ---------- Dare Submission Models ----------
+
+model DareSubmission {
+  id              String @id @default(uuid())
+  dareMint        String @db.VarChar(44)
+  submitterWallet String @db.VarChar(44)
+  submitterSlot   Int // 0, 1, or 2 (which slot they occupy in the dare)
+
+  // Submission Content
+  proofUrl     String? @db.Text
+  proofIpfsCid String? @db.VarChar(65)
+  description  String? @db.Text
+
+  // Moderation
+  status         SubmissionStatus @default(PENDING)
+  moderatorNotes String?          @db.Text
+  reviewedBy     String?          @db.VarChar(44)
+  reviewedAt     DateTime?
+  isVoided       Boolean          @default(false) // Marks if submission was voided (rejected + deleted)
+
+  // Next Level Dare Consent
+  nextLevelConsent Boolean @default(false) // Whether submitter consents to participate in next level dare
+
+  // Timestamps
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  Dare Dare @relation(fields: [dareMint], references: [mint], onDelete: Cascade)
+
+  @@unique([dareMint, submitterWallet])
+  @@index([dareMint])
+  @@index([status])
+  @@index([submitterWallet])
+}
+
+// ---------- Next Level Dare Models ----------
+
+enum VotingSessionStatus {
+  SUBMISSIONS_OPEN
+  VOTING_OPEN
+  VOTING_CLOSED
+  WINNER_SELECTED
+  DARE_CREATED
+  SUPERSEDED_BY_INSTANT_BUY
+}
+
+enum InstantBuyStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELLED
+}
+
+model VotingSession {
+  id                 String              @id @default(uuid())
+  parentDareMint     String              @unique @db.VarChar(44)
+  status             VotingSessionStatus @default(SUBMISSIONS_OPEN)
+  createdAt          DateTime            @default(now())
+  submissionDeadline DateTime?
+  votingDeadline     DateTime?
+  winnerSubmissionId String?
+  minVotesToWin      Int                 @default(100)
+  votingTimeoutMins  Int                 @default(10)
+  projectFunded      Boolean             @default(false)
+
+  parentDare  Dare                  @relation(fields: [parentDareMint], references: [mint], onDelete: Cascade)
+  submissions NextLevelSubmission[]
+  votes       SubmissionVote[]
+
+  @@index([parentDareMint])
+  @@index([status])
+}
+
+model NextLevelSubmission {
+  id              String    @id @default(uuid())
+  votingSessionId String
+  submitterId     String    @db.VarChar(44)
+  title           String    @db.VarChar(200)
+  description     String    @db.Text
+  rules           String    @db.Text
+  ipfsCid         String?   @db.VarChar(65)
+  proposedPayout  BigInt    @db.BigInt
+  safetyApproved  Boolean   @default(false)
+  safetyCheckedAt DateTime?
+  upvotes         Int       @default(0)
+  downvotes       Int       @default(0)
+  voteScore       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  isStreamOnly    Boolean   @default(false)
+
+  votingSession VotingSession    @relation(fields: [votingSessionId], references: [id], onDelete: Cascade)
+  votes         SubmissionVote[]
+  instantBuys   InstantBuy[]
+
+  @@index([votingSessionId])
+  @@index([voteScore])
+  @@index([safetyApproved])
+  @@index([createdAt])
+}
+
+enum VoteType {
+  UPVOTE
+  DOWNVOTE
+}
+
+enum AuthMode {
+  email
+  twitter
+  wallet
+}
+
+enum DisclaimerStatus {
+  pending
+  accepted
+  rejected
+}
+
+enum NotificationType {
+  // Winner notifications
+  WINNER_SELECTED_SUBMITTER    // Submitter's submission was selected as winner
+  WINNER_SELECTED_CREATOR      // Creator's dare has a winner selected
+  
+  // Submission approval notifications
+  SUBMISSION_APPROVED_SUBMITTER // Submitter's submission was approved
+  SUBMISSION_APPROVED_CREATOR   // Creator's dare has a submission approved
+  
+  // Submission void notifications
+  SUBMISSION_VOIDED_SUBMITTER   // Submitter's submission was voided/removed
+  SUBMISSION_VOIDED_CREATOR     // Creator's dare has a submission voided
+  
+  // Submission rejection notifications
+  SUBMISSION_REJECTED_SUBMITTER // Submitter's submission was rejected
+  SUBMISSION_REJECTED_CREATOR   // Creator's dare has a submission rejected
+  
+  // Tokenless dare acceptance notifications
+  TOKENLESS_DARE_ACCEPTED_PLAYER   // Player accepted a tokenless dare
+  TOKENLESS_DARE_ACCEPTED_CREATOR  // Creator's tokenless dare was accepted
+  
+  // Tokenized dare acceptance notifications
+  TOKENIZED_DARE_ACCEPTED_PLAYER   // Player accepted a tokenized dare
+  TOKENIZED_DARE_ACCEPTED_CREATOR  // Creator's tokenized dare was accepted
+  
+  // Dare lifecycle notifications
+  DARE_SUBMITTED     // Dare submitted and under review
+  DARE_APPROVED      // Dare approved and now live
+  DARE_REJECTED      // Dare rejected by moderators
+  
+  // Legacy types (kept for backward compatibility)
+  DARE_ACCEPTED      // Someone accepted the dare (notify creator)
+  SUBMISSION_APPROVED // Submission was approved (notify submitter)
+  SUBMISSION_REJECTED // Submission was rejected (notify submitter)
+  SUBMISSION_WINNER   // Submission won (notify submitter)
+  DARE_COMPLETED     // Dare was completed (notify creator and attempters)
+  DARE_FAILED        // Dare was failed (notify creator and attempters)
+  DARE_WITHDRAWN     // Dare was withdrawn (notify attempters)
+  GENERAL_ALERT      // General alert notification
+}
+
+model SubmissionVote {
+  id              String   @id @default(uuid())
+  votingSessionId String
+  submissionId    String
+  voterWallet     String   @db.VarChar(44)
+  voteType        VoteType
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  votingSession VotingSession       @relation(fields: [votingSessionId], references: [id], onDelete: Cascade)
+  submission    NextLevelSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, voterWallet])
+  @@index([votingSessionId])
+  @@index([submissionId])
+}
+
+model InstantBuy {
+  id             String           @id @default(uuid())
+  submissionId   String
+  buyerWallet    String           @db.VarChar(44)
+  payoutLamports BigInt           @db.BigInt
+  txSignature    String?          @db.VarChar(88)
+  status         InstantBuyStatus @default(PENDING)
+  createdAt      DateTime         @default(now())
+  confirmedAt    DateTime?
+
+  submission NextLevelSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId])
+  @@index([status])
+  @@index([buyerWallet])
+}
+
+model GaslessTransaction {
+  id              String   @id @default(uuid())
+  playerWallet    String   @db.VarChar(44)
+  transactionType String   @db.VarChar(20) // 'accept' or 'tokenless_accept'
+  signature       String   @db.VarChar(88)
+  dareMint        String?  @db.VarChar(44) // null for tokenless
+  dareState       String?  @db.VarChar(44) // null for regular
+  feePaid         BigInt   @db.BigInt // lamports paid by backend
+  status          String   @db.VarChar(20) // 'confirmed' or 'failed'
+  createdAt       DateTime @default(now())
+
+  @@index([playerWallet])
+  @@index([createdAt])
+  @@index([transactionType])
+}
+
+// ---------- Notification Models ----------
+
+model Notification {
+  id        String           @id @default(uuid())
+  wallet    String           @db.VarChar(44) // Recipient wallet (creator or attempter)
+  dareMint  String?          @db.VarChar(44) // Dare this notification is about
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  remarks   String?          // Additional information about the notification
+  createdAt DateTime         @default(now())
+  readAt    DateTime?
+
+  @@index([wallet])
+  @@index([dareMint])
+  @@index([isRead])
+  @@index([createdAt])
+}

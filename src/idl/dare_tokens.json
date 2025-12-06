@@ -1,0 +1,1711 @@
+{
+  "address": "GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H",
+  "metadata": {
+    "name": "dare_tokens",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "accept_dare_tokenless",
+      "discriminator": [240, 111, 119, 197, 217, 101, 105, 4],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "accept_dare_tokenless_multi",
+      "discriminator": [191, 107, 220, 194, 179, 214, 212, 144],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "ban_active",
+      "discriminator": [137, 37, 33, 26, 186, 65, 214, 202],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "ban_sell",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "complete_dare_tokenless",
+      "discriminator": [255, 53, 232, 130, 159, 229, 34, 107],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "is_successful",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "create_dare_tokenless",
+      "discriminator": [178, 3, 186, 144, 236, 210, 156, 98],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "dare_cid",
+          "type": {
+            "array": ["u8", 65]
+          }
+        },
+        {
+          "name": "payout",
+          "type": "u64"
+        },
+        {
+          "name": "open_duration",
+          "type": "u64"
+        },
+        {
+          "name": "is_stream_only",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "fail_dare",
+      "discriminator": [238, 244, 182, 64, 67, 164, 92, 54],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fail_dare_by_time",
+      "discriminator": [148, 255, 167, 37, 138, 128, 101, 117],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init",
+      "discriminator": [220, 59, 207, 236, 108, 250, 47, 100],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "is_enabled",
+          "type": "bool"
+        },
+        {
+          "name": "dare_payout_min",
+          "type": "u64"
+        },
+        {
+          "name": "dare_payout_max",
+          "type": "u64"
+        },
+        {
+          "name": "creation_fee",
+          "type": "u64"
+        },
+        {
+          "name": "fee_recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "token_program",
+          "type": "pubkey"
+        },
+        {
+          "name": "v0",
+          "type": "u64"
+        },
+        {
+          "name": "v1",
+          "type": "u64"
+        },
+        {
+          "name": "metadata_authority",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "executor",
+          "type": "pubkey"
+        },
+        {
+          "name": "ipns_root",
+          "type": {
+            "array": ["u8", 65]
+          }
+        }
+      ]
+    },
+    {
+      "name": "moderate_initial",
+      "discriminator": [118, 163, 81, 185, 109, 195, 251, 219],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "block",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_options",
+      "discriminator": [119, 75, 102, 176, 198, 10, 126, 94],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "owner",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "is_enabled",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "dare_payout_min",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "dare_payout_max",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "creation_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "token_program",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "v0",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "v1",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "token_player_payout",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "token_creator_payout",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "metadata_authority",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "migration_threshold",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "migration_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "executor",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "ipns_root",
+          "type": {
+            "option": {
+              "array": ["u8", 65]
+            }
+          }
+        },
+        {
+          "name": "fail_grace_period",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "fail_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "trade_fee_bps",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "tokenless_fee_bps",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "waive_creation_fee_for_tokenless",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "tokenless_dares_enabled",
+          "type": {
+            "option": "bool"
+          }
+        }
+      ]
+    },
+    {
+      "name": "switch_ban_to_failed",
+      "discriminator": [79, 237, 62, 69, 112, 40, 185, 54],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "immediate",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "unban_active",
+      "discriminator": [235, 166, 15, 68, 93, 178, 182, 128],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "dare_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_moderator",
+      "discriminator": [15, 66, 150, 135, 118, 57, 185, 6],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "moderator"
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "moderator_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  68, 65, 82, 69, 46, 77, 79, 68, 69, 82, 65, 84, 79, 82
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "moderator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "enable_moderator",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_from_dare",
+      "discriminator": [186, 58, 175, 197, 160, 146, 131, 71],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 67, 79, 78, 70, 73, 71]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "dare_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [68, 65, 82, 69, 46, 83, 84, 65, 84, 69]
+              },
+              {
+                "kind": "account",
+                "path": "token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Configuration",
+      "discriminator": [192, 79, 172, 30, 21, 173, 25, 43]
+    },
+    {
+      "name": "Dare",
+      "discriminator": [99, 27, 218, 204, 253, 181, 17, 54]
+    },
+    {
+      "name": "ModeratorState",
+      "discriminator": [221, 176, 233, 238, 167, 113, 102, 128]
+    }
+  ],
+  "events": [
+    {
+      "name": "DareAccepted",
+      "discriminator": [242, 176, 174, 53, 211, 70, 156, 216]
+    },
+    {
+      "name": "DareBan",
+      "discriminator": [224, 235, 65, 15, 90, 254, 183, 101]
+    },
+    {
+      "name": "DareBanFailed",
+      "discriminator": [178, 13, 171, 74, 18, 249, 135, 60]
+    },
+    {
+      "name": "DareCompleted",
+      "discriminator": [175, 243, 236, 212, 189, 73, 46, 104]
+    },
+    {
+      "name": "DareCreated",
+      "discriminator": [17, 94, 30, 185, 188, 205, 166, 8]
+    },
+    {
+      "name": "DareFailed",
+      "discriminator": [73, 219, 199, 5, 20, 71, 189, 147]
+    },
+    {
+      "name": "DareModerated",
+      "discriminator": [210, 31, 25, 183, 215, 30, 157, 139]
+    },
+    {
+      "name": "DarePlayerFailed",
+      "discriminator": [82, 70, 188, 84, 233, 190, 76, 235]
+    },
+    {
+      "name": "DareWithdraw",
+      "discriminator": [21, 211, 204, 223, 55, 13, 26, 160]
+    },
+    {
+      "name": "ModeratorUpdate",
+      "discriminator": [203, 136, 233, 95, 215, 58, 108, 223]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AlreadyInitialized",
+      "msg": "Dare program already initilaized"
+    },
+    {
+      "code": 6001,
+      "name": "NotInitialized",
+      "msg": "Dare program not yet initialized"
+    },
+    {
+      "code": 6002,
+      "name": "NotEnabled",
+      "msg": "Dare program disabled"
+    },
+    {
+      "code": 6003,
+      "name": "UnsupportedOperation",
+      "msg": "This operation unsuported"
+    },
+    {
+      "code": 6004,
+      "name": "WrongDareSatus",
+      "msg": "Dare is in unexpected state"
+    },
+    {
+      "code": 6005,
+      "name": "ModeratorIsDisabled",
+      "msg": "Moderator is not allowed"
+    },
+    {
+      "code": 6006,
+      "name": "DareBlocked",
+      "msg": "Dare is blocked"
+    },
+    {
+      "code": 6007,
+      "name": "DareUnblocked",
+      "msg": "Dare is not blocked"
+    },
+    {
+      "code": 6008,
+      "name": "DareTradeBannedNoRecovery",
+      "msg": "Dare trade state is unrecoverable"
+    },
+    {
+      "code": 6009,
+      "name": "MathOverflow",
+      "msg": "Math error"
+    },
+    {
+      "code": 6010,
+      "name": "DareFailedByExpiration",
+      "msg": "Dare has failed by time out"
+    },
+    {
+      "code": 6011,
+      "name": "DareNotFailedByExpiration",
+      "msg": "Dare has not yet failed by time out"
+    },
+    {
+      "code": 6012,
+      "name": "TooManyPlayers",
+      "msg": "Dare already has joined 3 players"
+    },
+    {
+      "code": 6013,
+      "name": "IncorrectDarePlayerAccount",
+      "msg": "Dare player account is not matching any player"
+    },
+    {
+      "code": 6014,
+      "name": "DarePayoutTooSmall",
+      "msg": "Dare payout too small"
+    },
+    {
+      "code": 6015,
+      "name": "DarePayoutTooBig",
+      "msg": "Dare payout too big"
+    },
+    {
+      "code": 6016,
+      "name": "DareOpenDurationOutOfRange",
+      "msg": "Dare open timeframe is too big"
+    },
+    {
+      "code": 6017,
+      "name": "DarePayoutMinLessMaxContraint",
+      "msg": "Dare payout edges should follow min <= max"
+    },
+    {
+      "code": 6018,
+      "name": "IpnsContrain",
+      "msg": "Ipns reference must be equal to 65 bytes"
+    },
+    {
+      "code": 6019,
+      "name": "WithdrawIsNotAllowed",
+      "msg": "Withdraw constraints not satisfied"
+    },
+    {
+      "code": 6020,
+      "name": "WrongInstructionForDareType",
+      "msg": "Wrong instruction for this dare type (use tokenless or tokenized variant)"
+    },
+    {
+      "code": 6021,
+      "name": "ConfigurationMigrationRequired",
+      "msg": "Configuration migration required - call upgrade_configuration first"
+    },
+    {
+      "code": 6022,
+      "name": "TokenlessDaresDisabled",
+      "msg": "Tokenless dare creation is currently disabled"
+    }
+  ],
+  "types": [
+    {
+      "name": "Configuration",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "dare_payout_min",
+            "type": "u64"
+          },
+          {
+            "name": "dare_payout_max",
+            "type": "u64"
+          },
+          {
+            "name": "creation_fee",
+            "type": "u64"
+          },
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "v0",
+            "type": "u64"
+          },
+          {
+            "name": "v1",
+            "type": "u64"
+          },
+          {
+            "name": "token_player_payout",
+            "type": "u64"
+          },
+          {
+            "name": "token_creator_payout",
+            "type": "u64"
+          },
+          {
+            "name": "metadata_authority",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "migration_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_fee",
+            "type": "u64"
+          },
+          {
+            "name": "executor",
+            "type": "pubkey"
+          },
+          {
+            "name": "ipns_root",
+            "type": {
+              "array": ["u8", 65]
+            }
+          },
+          {
+            "name": "fail_grace_period",
+            "type": "u64"
+          },
+          {
+            "name": "fail_fee",
+            "type": "u64"
+          },
+          {
+            "name": "trade_fee_bps",
+            "type": "u64"
+          },
+          {
+            "name": "tokenless_fee_bps",
+            "type": "u64"
+          },
+          {
+            "name": "waive_creation_fee_for_tokenless",
+            "type": "bool"
+          },
+          {
+            "name": "tokenless_dares_enabled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dare",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout_amount",
+            "type": "u64"
+          },
+          {
+            "name": "dare_status",
+            "type": {
+              "defined": {
+                "name": "DareStatus"
+              }
+            }
+          },
+          {
+            "name": "trade_status",
+            "type": {
+              "defined": {
+                "name": "DareTradeStatus"
+              }
+            }
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "created_at",
+            "type": "u64"
+          },
+          {
+            "name": "is_blocked",
+            "type": "bool"
+          },
+          {
+            "name": "dare_cid",
+            "type": {
+              "array": ["u8", 65]
+            }
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "v0",
+            "type": "u64"
+          },
+          {
+            "name": "v1",
+            "type": "u64"
+          },
+          {
+            "name": "reserve0",
+            "type": "u64"
+          },
+          {
+            "name": "reserve1",
+            "type": "u64"
+          },
+          {
+            "name": "submitters",
+            "type": {
+              "array": [
+                {
+                  "option": "pubkey"
+                },
+                3
+              ]
+            }
+          },
+          {
+            "name": "token_player_payout",
+            "type": "u64"
+          },
+          {
+            "name": "token_creator_payout",
+            "type": "u64"
+          },
+          {
+            "name": "migration_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_fee",
+            "type": "u64"
+          },
+          {
+            "name": "open_timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "success_time",
+            "type": "u64"
+          },
+          {
+            "name": "fail_ts",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "old_trade_status",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "DareTradeStatus"
+                }
+              }
+            }
+          },
+          {
+            "name": "open_duration",
+            "type": "u64"
+          },
+          {
+            "name": "is_stream_only",
+            "type": "bool"
+          },
+          {
+            "name": "is_tokenless",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareAccepted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareBan",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_status",
+            "type": {
+              "defined": {
+                "name": "DareStatus"
+              }
+            }
+          },
+          {
+            "name": "new_trade_status",
+            "type": {
+              "defined": {
+                "name": "DareTradeStatus"
+              }
+            }
+          },
+          {
+            "name": "is_ban",
+            "type": "bool"
+          },
+          {
+            "name": "ban_sell",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareBanFailed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "immediate",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareFailed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "fail_ts",
+            "type": "u64"
+          },
+          {
+            "name": "by_creator",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareModerated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_status",
+            "type": {
+              "defined": {
+                "name": "DareStatus"
+              }
+            }
+          },
+          {
+            "name": "is_block",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DarePlayerFailed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "dare_state",
+            "type": {
+              "defined": {
+                "name": "DareStatus"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Unverified"
+          },
+          {
+            "name": "Censored"
+          },
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Accepted"
+          },
+          {
+            "name": "Completed"
+          },
+          {
+            "name": "Failed"
+          },
+          {
+            "name": "Withdrawn"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareTradeStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Closed"
+          },
+          {
+            "name": "Open"
+          },
+          {
+            "name": "MigrationRequired"
+          },
+          {
+            "name": "Migrated"
+          },
+          {
+            "name": "Banned"
+          },
+          {
+            "name": "Withdrawn"
+          },
+          {
+            "name": "Tokenless"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DareWithdraw",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ModeratorState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "is_enabled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ModeratorUpdate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "enabled",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}

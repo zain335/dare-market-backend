@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "dare-live-479318",
+  "private_key_id": "897b44a236c25e217b5781134128453000ae9c8d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDKRoGjKTN/X8l8\nw80sXCctY4YM8qCMRPz2PNHSKIfPnGkTfeHydyOStQzAObDrCLtG3c7eTsyoSKoi\nmVMPUcmi8bfbv8ElT61dwhfBXiJQiNB4wk8IqfXu0PpkjlmY38VtsaxVY76InHwh\nRajquLwhhjv/9I+DIp6tRP1iTLMLoYAQ+MtpzZQrbM//GulfDdn74vaVDYkmFnIZ\nX9s3Klul7nafS7RjVc12o+ex5gs3CZF0gcarn2Q/Y4qJTxBB06OGhNgD548d9RRd\nEimAJENmzxlP+nFrqufQpk0jcfc8+iLjWRZMJuSBeQ+aNSa5c4kbNfPB8QY5FtBs\nsGvpBqutAgMBAAECggEACIMrFXi4aBXZ3txGmCVQqMJVc9oKE50boCkzE0sNXBlS\n+rUDeza0Uoo3/SbwYRO+/d57xDNAvZxBPK+DJVPlzmuptx+8uxs9SoLOiR6zBvya\n+VoEBXNRnDlDMFQlRR+1qUYe4IEQFaOwPZ4225nmoOqLP9xE5dnhH52VpDtiFY0l\nHxShblMs+tXumbEzuc/lJ9TL0YtBI4ZqBTgNNXxUxXliYk8DVk0YFtf7yVrmZkJd\nvsogI5d9jaBKFVixFWciHlJVuI5VcYDgekLqAGA2FrPF03V7SrmFy2mO6XQ5k/Rm\n5hVMWuN3eszmfoDzJBqrBpzuTSje6J4Vg0HNaKlgqQKBgQD6Vk57TuujpGtyrtws\nCTzKG3d4uu4jRLzFKnEkG++2Zy7ZrlnRjvfv1xAGRaCIWmCZFYEqbGe0WcSgcSQ2\n1KhWbcyd4uZXwMuhqxqFW6MrqBT1a4FtI2ny7OVOJPGRh5Y7jegUDbleM878a2d2\neOr0l5zD3lqL7M0luytmqJvJ4wKBgQDO2eBJhNPlM8DQQrYpSNtePixn6iyD4cNZ\nDquoq1RtA4Op9vD9oClK+N1WET5LP1mzZAbWAf15lf67iDkak/K5j9wNTnteXSHW\npoOXNq1rA21rzqGaQvrr5F7ydlITo2KGYjuA1Y6I4KhIs/XR8Okx0cHxgUZGLh8k\niRz/0y/pLwKBgQCG6DgHL7LBT3wwI5e3i4rdCAxMXcCz9Pkd8A9k/EEktVqEKPdy\nfW+UKvwRxTgMA1iHZxVivWTtxmq2ZAK2IchOO4HHnF2x8M5MY585OvcmMcCJudPX\n8vvH1G6GvFYKrV0C3yiwlezNnXHwihkJuYQ1J/dtfsihG446xTFQc5DxLQKBgQCu\njmxYfk/2hsL6vKFOm54LnLoKgzJHpNgeKmQv9U1MpX+RicN6tJLEItldjTWdeHtx\nCENAi/NkjHCnvuA5jopxj3YqgIVZb4xjwKchj1GvEfhf1sLHFCj9sf1x7Ol8iw9U\nykbehNlApx08JSmXng6cLR/Wdrpf9QHw6ghf1s8CnwKBgQCz+06Lys0I8oSM2FE/\nD7y9I8gqIiS+dwu0GKSQEQpLtVvDBViEyPw6bzsq7crFZ9fJ4ZUlCqTwSHqydzqt\nHUcxvmYNooqDFrMqF2R34IQ1rms/GcjVGn4tKN5K7RhGDhlm+VI/8qgONMqr7AvK\nPrUHrhickPgUQBsOydsRdJcNWA==\n-----END PRIVATE KEY-----\n",
+  "client_email": "dare-analytics-reader@dare-live-479318.iam.gserviceaccount.com",
+  "client_id": "114109618209854644840",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dare-analytics-reader%40dare-live-479318.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

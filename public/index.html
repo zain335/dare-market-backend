@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dare Token Price Tester</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        #controls { margin-bottom: 1rem; }
+        #status { margin-top: 0.5rem; color: #555; }
+        canvas { max-width: 100%; height: 400px; }
+    </style>
+</head>
+<body>
+    <h2>Dare Token Price Tester</h2>
+    <div id="controls">
+        <label>
+            Token Mint:
+            <input type="text" id="mintInput" size="50" placeholder="Enter token mint" />
+        </label>
+        <button id="startBtn">Start</button>
+    </div>
+    <div id="status"></div>
+    <canvas id="priceChart"></canvas>
+
+    <script>
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Price (SOL per token)',
+                    data: [],
+                    fill: false,
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Sample' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Price (SOL)' }
+                    }
+                }
+            }
+        });
+
+        let timer = null;
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            const mint = document.getElementById('mintInput').value.trim();
+            if (!mint) {
+                alert('Enter a token mint');
+                return;
+            }
+            if (timer) clearInterval(timer);
+            chart.data.labels.length = 0;
+            chart.data.datasets[0].data.length = 0;
+            chart.update();
+            document.getElementById('status').textContent = 'Fetching…';
+            const fetchPrice = async () => {
+                try {
+                    const res = await fetch(`/api/price/${mint}`);
+                    const json = await res.json();
+                    if (!json.success) {
+                        document.getElementById('status').textContent = `Error: ${json.error}`;
+                        return;
+                    }
+                    const nextIdx = chart.data.labels.length + 1;
+                    chart.data.labels.push(nextIdx);
+                    chart.data.datasets[0].data.push(json.price);
+                    chart.update('none');
+                    document.getElementById('status').textContent = `Last price: ${json.price.toFixed(9)} SOL`;
+                    console.log('Price update', json.price);
+                } catch (err) {
+                    document.getElementById('status').textContent = 'Fetch error';
+                    console.error(err);
+                }
+            };
+            fetchPrice();
+            timer = setInterval(fetchPrice, 5000);
+        });
+    </script>
+</body>
+</html> 
