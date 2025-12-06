@@ -44,7 +44,7 @@ This guide explains how to configure the darebackend to work with either a local
 ### Required Variables
 
 - `PROGRAM_ID`: The deployed dare_tokens program ID
-  - Devnet: `GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H`
+  - Devnet: `7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB`
   - Local: Same program ID if you've deployed it locally
 
 - `SOLANA_RPC_URL`: HTTP RPC endpoint
@@ -122,8 +122,8 @@ Check that your program is deployed correctly:
 
 ```bash
 # For devnet
-solana program show GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H --url devnet
+solana program show 7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB --url devnet
 
 # For local
-solana program show GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H --url localhost
+solana program show 7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB --url localhost
 ```

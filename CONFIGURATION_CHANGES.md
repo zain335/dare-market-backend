@@ -31,7 +31,7 @@ This document summarizes the changes made to enable easy switching between local
 |----------|-------------|--------------|-------------|
 | `SOLANA_RPC_URL` | `http://127.0.0.1:8899` | `https://devnet.helius-rpc.com/?api-key=...` | HTTP RPC endpoint |
 | `SOLANA_WS_RPC` | `ws://127.0.0.1:8900` | `wss://devnet.helius-rpc.com/?api-key=...` | WebSocket RPC endpoint |
-| `PROGRAM_ID` | `GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H` | `GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H` | Deployed program address |
+| `PROGRAM_ID` | `7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB` | `7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB` | Deployed program address |
 
 ## Available NPM Scripts
 
@@ -85,7 +85,7 @@ The system now automatically:
 
 ## Program ID Configuration
 
-The program ID `GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H` is now:
+The program ID `7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB` is now:
 - ✅ Consistently used across all components
 - ✅ Configurable via `PROGRAM_ID` environment variable
 - ✅ Set as default in IDL type definitions

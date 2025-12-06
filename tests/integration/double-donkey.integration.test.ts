@@ -43,7 +43,7 @@ describe('Integration – Double-Donkey WebSocket', () => {
     process.env.FEE_RECIPIENT_ADDRESS = backendWallet.publicKey.toString();
     process.env.TOKEN_PROGRAM_ADDRESS = TOKEN_PROGRAM_ID.toString();
     process.env.DONKEY_PCT = '10'; // trigger at 10 %
-    process.env.PROGRAM_ID = 'GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H';
+    process.env.PROGRAM_ID = '7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB';
 
     const { app } = await import('../../src/index');
     server = app.listen(0);
@@ -65,7 +65,7 @@ describe('Integration – Double-Donkey WebSocket', () => {
         }
       });
     }
-    
+
     // Properly close server
     if (server) {
       await new Promise<void>((resolve) => {

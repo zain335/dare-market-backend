@@ -10,7 +10,7 @@ const WS_RPC_URL =
   process.env.SOLANA_RPC_URL ||
   "http://127.0.0.1:8899";
 const PROGRAM_ID = new PublicKey(
-  process.env.PROGRAM_ID ?? "GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H"
+  process.env.PROGRAM_ID ?? "7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB"
 );
 
 const wss = new WSServer({ noServer: true });

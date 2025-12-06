@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/dare_tokens.json`.
  */
 export type DareTokens = {
-  address: "GdTe7NFrM9y8mZLA7ie3YtTpqWg5RM1s4c8k2yXPDq5H";
+  address: "7D9ANr5X31wt7DrUuxeeXs1akCDfvNKo1WVG9bUmGCEB";
   metadata: {
     name: "dareTokens";
     version: "0.1.0";
